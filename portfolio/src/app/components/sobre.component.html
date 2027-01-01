@@ -1,0 +1,44 @@
+<section class="sobre" id="sobre" aria-label="Sobre">
+  <div class="box">
+    <div class="intro">
+      <div>
+        <h2><span>Muito além de escrever código: </span> <span>construir soluções, escalar aplicações e desenvolver regras de negócio.</span></h2>
+        <p>Meu foco como Analista de Sistemas se baseia na construção de aplicações e soluções tecnológicas, especialmente no desenvolvimento back-end com Java e Spring Boot. Gosto de compreender como diferentes tecnologias se conectam, explorar suas possibilidades e transformar problemas em soluções bem estruturadas, eficientes e confiáveis.</p><p>Além do desenvolvimento, busco conhecer outras áreas da Tecnologia da Informação e entender como elas se complementam. Campos como DevOps, Cloud Computing, infraestrutura, automação, segurança da informação e análise de sistemas despertam minha curiosidade e reforçam minha vontade de continuar aprendendo, explorando novas tecnologias e ampliando minhas possibilidades profissionais dentro da TI.</p>
+      </div>
+      <div class="pic" style="background-image: url(assets/img/sobre.webp)"></div>
+    </div>
+    <div class="facts">
+      @for (f of facts; track f.title) {
+        <div><h3>{{ f.title }}</h3><p>{{ f.text }}</p></div>
+      }
+    </div>
+    <div class="techs" (keydown)="onKey($event)">
+      <div class="clip">
+        <div class="rail" [style.transform]="'translateX(' + -100 * index() + '%)'">
+          @for (t of techs; track t.name; let i = $index, odd = $odd) {
+            <div class="slide" [class.flip]="odd" [class.lido]="small() && flipped() && i === index()" [style.--c]="t.color" [attr.inert]="i === index() ? null : ''">
+              <div class="pic" role="img" [attr.aria-label]="t.name" [attr.tabindex]="small() ? 0 : -1" [style.background-image]="'url(' + t.image + ')'" (click)="toggle()" (keydown.enter)="toggle()"></div>
+              <div [attr.tabindex]="small() ? 0 : -1" (click)="toggle()" (keydown.enter)="toggle()">
+                <h2>{{ t.name }}</h2>
+                <h3>{{ t.subtitle }}</h3>
+                @for (p of t.paragraphs; track $index) {
+                  <p [innerHTML]="p | trusted"></p>
+                }
+                <ul>
+                  @for (c of t.chips; track c) {
+                    <li>{{ c }}</li>
+                  }
+                </ul>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+      <div class="ctl">
+        <button type="button" aria-label="Tecnologia anterior" [disabled]="index() === 0" (click)="go(-1)">‹</button>
+        <span aria-live="polite">{{ index() + 1 }} / {{ techs.length }}</span>
+        <button type="button" aria-label="Próxima tecnologia" [disabled]="index() === techs.length - 1" (click)="go(1)">›</button>
+      </div>
+    </div>
+  </div>
+</section>

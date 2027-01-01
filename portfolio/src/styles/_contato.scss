@@ -1,0 +1,54 @@
+.ct{padding:72px 6vw 96px;border-top:1px solid var(--line);text-align:center;font-family:"IBM Plex Sans",system-ui,sans-serif}
+.ct p{max-width:64ch;margin:0 auto 20px;color:#c9d6cd;font-size:18px;line-height:1.6}
+.ct p.cta{color:#f89820;font-weight:500;font-size:24px;margin:36px auto}
+.avatar{width:240px;height:240px;border-radius:50%;margin:28px auto;border:3px solid #f89820;box-shadow:0 0 0 8px rgba(109,179,63,.18);background-size:cover;background-position:center}
+.social{display:flex;justify-content:center;gap:40px;flex-wrap:wrap}
+.social a{display:flex;flex-direction:column;align-items:center;gap:12px;color:#9fb0a5;text-decoration:none}
+.social i{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--green);color:var(--text)}
+.social a:hover{color:var(--text)}
+.social a:hover i{border-color:#f89820;color:#f89820}
+@media (max-width:600px){.ct{padding-left:18px;padding-right:18px}
+.avatar{width:180px;height:180px}
+.social{gap:22px}
+.social i{width:62px;height:62px}
+.ct{padding-top:48px;padding-bottom:48px}
+.ct h2{font-size:24px}
+.ct p{font-size:15px}
+.ct p.cta{font-size:18px;margin:26px auto}
+}
+@media (max-width:1100px){.ct{padding-top:44px;padding-bottom:44px}
+.avatar{width:170px;height:170px;margin:20px auto}
+.social i{width:60px;height:60px}
+}
+@media (max-width:767px){.ct{padding-top:32px;padding-bottom:32px}
+.ct h2{font-size:20px}
+.ct p{font-size:13.5px}
+.ct p.cta{font-size:16px;margin:18px auto}
+.avatar{width:130px;height:130px}
+.social{gap:18px}
+.social i{width:52px;height:52px}
+.social a{font-size:13px;gap:8px}
+}
+@media (min-width:1101px) and (max-height:820px){.ct{padding-top:40px;padding-bottom:40px}
+.avatar{width:170px;height:170px;margin:18px auto}
+}
+.ct.ct{padding-top:36px;padding-bottom:40px}
+.ct.ct h2{font-size:26px;margin:0}
+.ct.ct p{font-size:15px;line-height:1.55;margin:0 auto 12px}
+.ct.ct p.cta{font-size:18px;margin:20px auto 16px}
+.ct .avatar{width:140px;height:140px;margin:16px auto;box-shadow:0 0 0 6px rgba(109,179,63,.18)}
+.ct .social{gap:26px}
+.ct .social i{width:54px;height:54px}
+.ct .social svg{width:25px;height:25px}
+.ct .social a{font-size:13px;gap:8px}
+@media (max-width:767px){
+.ct.ct{padding-top:26px;padding-bottom:30px}
+.ct.ct h2{font-size:19px}
+.ct.ct p{font-size:13px}
+.ct.ct p.cta{font-size:15px;margin:14px auto 12px}
+.ct .avatar{width:105px;height:105px;margin:14px auto}
+.ct .social{gap:16px}
+.ct .social i{width:44px;height:44px}
+.ct .social svg{width:21px;height:21px}
+.ct .social a{font-size:12px}
+}

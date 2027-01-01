@@ -1,0 +1,56 @@
+<section class="proj" id="projetos" aria-label="Projetos" (keydown)="onKey($event)">
+  <div class="box">
+    <div class="pcar" #carousel>
+      <button type="button" class="parr prev" aria-label="Projeto anterior" (click)="go(index() - 1)">‹</button>
+      <button type="button" class="parr next" aria-label="Próximo projeto" (click)="go(index() + 1)">›</button>
+      @for (p of projects; track p.title; let i = $index) {
+        <div role="button" tabindex="0" [class]="'pc ' + pos(i)" [class.lido]="small() && flipped() && i === index()" [attr.aria-current]="i === index()"
+          (click)="select(i)" (keydown.enter)="select(i)" (keydown.space)="$event.preventDefault(); select(i)">
+          <div class="fr"><span [style.background-image]="'url(' + p.image + ')'"></span><b>{{ p.title }}</b></div>
+          <div class="bk">
+            <h3>{{ p.title }}</h3>
+            <small>{{ p.stack.join(' · ') }}</small>
+            <p>{{ p.intro }}</p>
+            @for (m of p.more; track $index) {
+              <p>{{ m }}</p>
+            }
+          </div>
+        </div>
+      }
+    </div>
+    @for (p of [current()]; track p.title) {
+      <div class="pd">
+        <div class="mbar">
+          <ng-container *ngTemplateOutlet="links; context: { $implicit: p }" />
+        </div>
+        <h3>{{ p.title }}</h3>
+        <small>{{ p.stack.join(' · ') }}</small>
+        <p>{{ p.intro }}</p>
+        <div class="more" [hidden]="!expanded()">
+          @for (m of p.more; track $index) {
+            <p>{{ m }}</p>
+          }
+          <div class="links">
+            <ng-container *ngTemplateOutlet="links; context: { $implicit: p }" />
+          </div>
+        </div>
+        <button type="button" class="mais" [attr.aria-expanded]="expanded()" (click)="expanded.set(!expanded())">{{ expanded() ? 'menos' : 'mais' }}</button>
+      </div>
+    }
+  </div>
+</section>
+
+<ng-template #links let-p>
+  @if (p.code) {
+    <a [href]="p.code" target="_blank" rel="noopener">Código</a>
+  } @else {
+    <a aria-disabled="true">Código</a>
+  }
+  @if (p.showDemo) {
+    @if (p.demo) {
+      <a [href]="p.demo" target="_blank" rel="noopener">Docker Hub</a>
+    } @else {
+      <a aria-disabled="true">Docker Hub</a>
+    }
+  }
+</ng-template>

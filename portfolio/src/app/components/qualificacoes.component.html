@@ -1,0 +1,50 @@
+<section class="qual" id="qualificacoes" aria-label="Qualificações" (keydown)="onKey($event)">
+  <div class="box">
+    <div class="clip">
+      <div class="qrail" [style.transform]="'translateX(' + -100 * index() + '%)'">
+        @for (c of certs; track c.code; let i = $index) {
+          <div class="q" [class.show]="learning()[i]" [style.--c]="'color-mix(in srgb,' + c.color + ' 60%,white)'" [attr.inert]="i === index() ? null : ''">
+            <div class="tabs">
+              <button type="button" [attr.aria-pressed]="!learning()[i]" (click)="setTab(i, false)">Certificado</button>
+              <button type="button" [attr.aria-pressed]="!!learning()[i]" (click)="setTab(i, true)">Aprendizado</button>
+            </div>
+            <div class="cert">
+              <button type="button" class="zoom" [attr.aria-label]="'Ampliar certificado ' + c.short" (click)="open(c.image)">
+                <img [src]="c.image" [alt]="'Certificado de conclusão: ' + c.title" (load)="fit()" />
+              </button>
+              <p>{{ c.platform }}, {{ c.hours }}, {{ c.date }}<br />Instrutores: {{ c.instructors }}<br />
+                <a [href]="'https://ude.my/' + c.code" target="_blank" rel="noopener">Verificar na Udemy</a></p>
+            </div>
+            <div class="learn">
+              <h3>{{ c.title }}</h3>
+              <div class="txt">
+                <p><b>{{ c.intro }}</b></p>
+                @for (p of c.journey; track $index) {
+                  <p [innerHTML]="p | trusted"></p>
+                }
+              </div>
+              <ul>
+                @for (l of c.learned; track l) {
+                  <li>{{ l }}</li>
+                }
+              </ul>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+    <div class="cards">
+      <button type="button" class="arr prev" aria-label="Certificado anterior" (click)="go(index() - 1)">‹</button>
+      <button type="button" class="arr next" aria-label="Próximo certificado" (click)="go(index() + 1)">›</button>
+      @for (c of certs; track c.code; let i = $index) {
+        <button type="button" [class]="'card ' + pos(i)" [style.--c]="c.color" [attr.aria-current]="i === index()" (click)="go(i)">
+          <b>{{ c.short }}</b><small>{{ c.platform }} · {{ c.hours }} · {{ c.date }}</small>
+        </button>
+      }
+    </div>
+  </div>
+  <dialog #dialog id="zoom">
+    <img [src]="zoomed()" alt="Certificado ampliado" />
+    <form method="dialog"><button>Fechar</button></form>
+  </dialog>
+</section>
